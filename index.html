@@ -327,6 +327,14 @@
 		@media (prefers-reduced-motion: reduce) {
 			*, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 		}
+
+		.todo { padding: 1px 7px; border-radius: 5px; background: #fff3c4; color: #7a5b00; font-style: normal; font-weight: 650; white-space: nowrap; }
+		.v2-start { padding-top: 96px; }
+		.pill.sublink { text-decoration: none; transition: background 160ms ease; }
+		.pill.sublink:hover { background: rgb(255 255 255 / 12%); }
+		.card .code-placeholder { margin-top: 10px; font-size: 11.5px; }
+		details.callout summary { cursor: pointer; }
+		.grid-two > .card { align-content: start; }
 	</style>
 </head>
 <body>
@@ -344,6 +352,7 @@
 				<a href="#integrasi">Program Terintegrasi</a>
 				<a href="#refleksi">Refleksi</a>
 				<a href="#penggunaan-ai">Penggunaan AI</a>
+				<a href="#versi-2">Versi 2.0</a>
 			</nav>
 		</div>
 	</header>
@@ -2219,6 +2228,797 @@ Nilai barang harus berupa angka yang tidak negatif.</pre>
 					</tbody>
 				</table>
 			</div>
+		</section>
+
+		<section class="section v2-start" id="versi-2" aria-labelledby="judul-v2">
+			<div class="hero">
+				<div class="hero-content">
+					<p class="eyebrow">Proyek UAS · Version 2.0 · SSI1144</p>
+					<h1 id="judul-v2">Version <span>2.0</span></h1>
+					<p class="hero-description">Pengembangan Sistem Perhitungan Biaya Pengiriman Paket dari program prosedural (Versi 1 / Modul B) menjadi aplikasi berbasis menu dengan konsep OOP, inheritance, polymorphism, dan penyimpanan data paket dalam vector.</p>
+					<div class="hero-meta">
+						<span class="pill">C++ · OOP</span>
+						<span class="pill">Menu interaktif 0–9</span>
+						<span class="pill">vector&lt;unique_ptr&lt;Paket&gt;&gt;</span>
+					</div>
+					<div class="hero-meta" style="margin-top:20px">
+						<a class="pill sublink" href="#v2-perbandingan">1 Perbandingan</a>
+						<a class="pill sublink" href="#v2-analisis">2 Analisis</a>
+						<a class="pill sublink" href="#v2-class">3 Class Diagram</a>
+						<a class="pill sublink" href="#v2-array">4 Array</a>
+						<a class="pill sublink" href="#v2-oop">5 OOP</a>
+						<a class="pill sublink" href="#v2-fitur">6 Fitur</a>
+						<a class="pill sublink" href="#v2-pengujian">7 Pengujian</a>
+						<a class="pill sublink" href="#v2-kontribusi">8 Kontribusi</a>
+						<a class="pill sublink" href="#v2-ai">9 Penggunaan AI</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="v2-perbandingan" aria-labelledby="judul-v2-perbandingan">
+			<div class="section-heading">
+				<p class="eyebrow">UAS · 1 · Perbandingan UTS dan UAS</p>
+				<h2 id="judul-v2-perbandingan">Dari prosedural ke OOP</h2>
+				<p>Versi 1 adalah program Modul B pada UTS. Versi 2.0 adalah pengembangan untuk UAS. Rumus biaya tidak berubah; yang berubah adalah struktur program dan cara pengguna berinteraksi.</p>
+			</div>
+			<div class="grid grid-two">
+				<article class="card"><span class="card-label">Tangkapan layar Versi 1 (UTS)</span><h3>Hasil eksekusi Modul B</h3>
+					<figure class="flowchart-figure"><img class="flowchart-image" src="Image/hasil eksekusi modul B.png" alt="Hasil eksekusi Versi 1 (Modul B)"><figcaption>Versi 1: input jumlah paket, rincian per paket, lalu rekapitulasi.</figcaption></figure>
+				</article>
+				<article class="card"><span class="card-label">Tangkapan layar Versi 2.0 (UAS)</span><h3>Menu utama dan daftar paket</h3>
+					<pre class="code-placeholder">===== SISTEM PERHITUNGAN BIAYA PENGIRIMAN PAKET =====
+1. Menambahkan paket
+2. Menghitung berat volumetrik dan berat tagihan
+3. Menghitung biaya
+4. Mencari nomor paket
+5. Mengubah status pengiriman
+6. Menampilkan berdasarkan status
+7. Menghitung jumlah per zona, total berat, dan pendapatan
+8. Menentukan biaya tertinggi
+9. Tampilkan semua paket
+0. Keluar
+Pilih menu: </pre>
+					<p class="small-note">Keluaran teks dari hasil menjalankan program V2.0. Tangkapan layar terminal dapat menggantikan blok ini.</p>
+				</article>
+			</div>
+			<div class="stack" style="margin-top:16px">
+				<h3 style="margin:8px 0 0">Perbandingan fitur dan struktur</h3>
+				<div class="table-wrap"><table><thead><tr><th>Aspek</th><th>Versi 1 (UTS · Modul B)</th><th>Versi 2.0 (UAS)</th></tr></thead><tbody><tr><td>Paradigma</td><td>Prosedural: seluruh alur ada di <code>main()</code> dengan satu <code>struct RekapPengiriman</code>.</td><td>OOP: class <code>Paket</code>, <code>PaketReguler</code>, <code>PaketPrioritas</code>, dan <code>PengirimanManager</code>.</td></tr><tr><td>Alur program</td><td>Sekali jalan: masukkan jumlah paket, ulangi input untuk tiap paket, rekapitulasi tampil di akhir.</td><td>Menu berulang (<code>do-while</code>) dengan 9 fitur dan opsi keluar; pengguna memilih fitur kapan saja.</td></tr><tr><td>Penyimpanan data</td><td>Tidak ada. Setiap paket langsung dihitung, ditampilkan, dan hanya diakumulasi ke rekap.</td><td>Paket disimpan dalam <code>vector&lt;unique_ptr&lt;Paket&gt;&gt;</code> selama program berjalan.</td></tr><tr><td>Jenis layanan</td><td>Percabangan <code>jenis_pelayanan == 2 ? 0.40 * biaya_dasar : 0</code>.</td><td>Polymorphism: <code>biayaTambahan()</code> di-override oleh <code>PaketReguler</code> dan <code>PaketPrioritas</code>.</td></tr><tr><td>Validasi input</td><td>Input salah menampilkan pesan lalu <code>return 1</code>; program berhenti.</td><td>Input salah menampilkan pesan lalu kembali ke menu (<code>cin.clear()</code> dan <code>cin.ignore()</code>).</td></tr><tr><td>Pencarian</td><td>Tidak ada.</td><td>Cari paket berdasarkan nomor; nomor duplikat ditolak.</td></tr><tr><td>Status pengiriman</td><td>Tidak ada.</td><td><code>enum class StatusPengiriman</code>: Diproses, Dikirim, Terkirim, Dibatalkan.</td></tr><tr><td>Rekapitulasi</td><td>Dihitung bertahap saat input.</td><td>Dihitung ulang dari seluruh paket tersimpan saat menu 7 dipilih.</td></tr><tr><td>Biaya tertinggi</td><td>Dilacak selama loop input.</td><td>Menu 8 menelusuri seluruh data tersimpan.</td></tr><tr><td>Rumus tarif</td><td>Zona A Rp8.000, B Rp12.000, C Rp18.000; volumetrik /6000; dibulatkan ke atas; Prioritas +40%; asuransi 1% (min. Rp5.000).</td><td>Sama dengan Versi 1.</td></tr></tbody></table></div>
+				<h3 style="margin:16px 0 0">Perubahan prosedural ke OOP</h3>
+				<div class="table-wrap"><table><thead><tr><th>Pada Versi 1 (prosedural)</th><th>Pada Versi 2.0 (OOP)</th></tr></thead><tbody><tr><td>Variabel terpisah di <code>main()</code> (<code>nomor_paket</code>, <code>berat_aktual</code>, <code>panjang</code>, dst.)</td><td>Atribut <code>protected</code> pada class <code>Paket</code>.</td></tr><tr><td>Perhitungan inline (<code>berat_volumetrik</code>, <code>berat_tagihan</code>, <code>biaya_dasar</code>)</td><td>Method <code>beratVolumetrik()</code>, <code>beratTagihan()</code>, <code>biayaDasar()</code>, <code>biayaAsuransi()</code>.</td></tr><tr><td><code>if-else</code> zona untuk menentukan tarif</td><td>Method <code>tarifPerKg()</code> di class <code>Paket</code>.</td></tr><tr><td><code>if</code> layanan prioritas</td><td>Class turunan <code>PaketPrioritas</code> yang meng-override <code>biayaTambahan()</code>.</td></tr><tr><td>Loop <code>for</code> dan akumulasi rekap di <code>main()</code></td><td>Method <code>PengirimanManager::menuRekapitulasi()</code> yang menelusuri data tersimpan.</td></tr><tr><td>Rangkaian <code>cout</code> rincian biaya</td><td>Method <code>tampilkanBerat()</code>, <code>tampilkanBiaya()</code>, <code>tampilkanRincian()</code>.</td></tr></tbody></table></div>
+			</div>
+			<div class="grid grid-two" style="margin-top:16px">
+				<article class="card"><span class="card-label">Evaluasi Versi 1</span><h3>Kelebihan dan kekurangan</h3>
+					<ul><li>Sederhana dan perhitungan biaya sudah benar.</li><li>Jumlah paket harus ditentukan di awal.</li><li>Data paket tidak tersimpan sehingga tidak bisa dicari atau dilihat ulang.</li><li>Satu input salah menghentikan seluruh program.</li><li>Logika menumpuk di <code>main()</code> sehingga sulit dikembangkan.</li></ul></article>
+				<article class="card"><span class="card-label">Evaluasi Versi 2.0</span><h3>Kelebihan dan kekurangan</h3>
+					<ul><li>Data tersimpan selama program berjalan dan dapat dicari, ditampilkan, serta diubah statusnya.</li><li>Jenis layanan baru dapat ditambah dengan class turunan baru.</li><li>Input salah tidak menghentikan program.</li><li>Data hilang saat program ditutup karena belum ada penyimpanan ke file.</li><li>Belum ada fitur hapus paket atau ubah data selain status.</li></ul></article>
+			</div>
+		</section>
+
+		<section class="section" id="v2-analisis" aria-labelledby="judul-v2-analisis">
+			<div class="section-heading">
+				<p class="eyebrow">UAS · 2 · Analisis Kebutuhan</p>
+				<h2 id="judul-v2-analisis">Fitur, data, menu, dan batasan</h2>
+			</div>
+			<div class="grid grid-two">
+				<article class="card"><span class="card-label">Fitur</span><h3>Kebutuhan fungsional</h3>
+					<ul><li>Menambahkan paket (Reguler atau Prioritas) dengan validasi input.</li><li>Menghitung berat volumetrik dan berat tagihan.</li><li>Menghitung biaya dasar, biaya layanan, biaya asuransi, dan total.</li><li>Mencari paket berdasarkan nomor paket.</li><li>Mengubah status pengiriman.</li><li>Menampilkan paket berdasarkan status.</li><li>Rekapitulasi jumlah per zona, total berat, dan pendapatan.</li><li>Menentukan paket dengan biaya tertinggi.</li><li>Menampilkan seluruh paket.</li></ul></article>
+				<article class="card"><span class="card-label">Batasan</span><h3>Ketentuan dan keterbatasan</h3>
+					<ul><li>Tarif per kg: zona A Rp8.000, B Rp12.000, C Rp18.000.</li><li>Berat volumetrik = (panjang × lebar × tinggi) / 6000; berat tagihan dibulatkan ke atas dari nilai terbesar antara berat aktual dan volumetrik.</li><li>Layanan Prioritas menambah 40% dari biaya dasar.</li><li>Asuransi 1% dari nilai barang, minimum Rp5.000.</li><li>Nomor paket harus unik dan tanpa spasi (dibaca dengan <code>cin &gt;&gt;</code>).</li><li>Data hanya ada di memori; hilang saat program ditutup.</li><li>Paket berstatus Dibatalkan tetap dihitung pada rekapitulasi.</li><li>Tidak ada aturan urutan perubahan status dan tidak ada fitur hapus paket.</li></ul></article>
+			</div>
+			<h3 style="margin:24px 0 12px">Data yang dikelola</h3>
+			<div class="table-wrap"><table><thead><tr><th>Data</th><th>Tipe</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>nomorPaket</code></td><td><code>string</code></td><td>Identitas unik paket.</td></tr><tr><td><code>nilaiBarang</code></td><td><code>double</code></td><td>Nilai barang (Rp), tidak negatif; dasar asuransi.</td></tr><tr><td><code>beratAktual</code></td><td><code>double</code></td><td>Berat aktual (kg), lebih dari 0.</td></tr><tr><td><code>panjang</code>, <code>lebar</code>, <code>tinggi</code></td><td><code>double</code></td><td>Dimensi (cm), masing-masing lebih dari 0.</td></tr><tr><td><code>zona</code></td><td><code>char</code></td><td>A, B, atau C (huruf kecil diubah menjadi besar).</td></tr><tr><td><code>pakaiAsuransi</code></td><td><code>bool</code></td><td>Y menjadi true, N menjadi false.</td></tr><tr><td><code>status</code></td><td><code>StatusPengiriman</code></td><td>Diproses (awal), Dikirim, Terkirim, Dibatalkan.</td></tr><tr><td><code>totalBiaya</code></td><td><code>double</code></td><td>Dihitung saat objek dibuat.</td></tr><tr><td><code>daftarPaket</code></td><td><code>vector&lt;unique_ptr&lt;Paket&gt;&gt;</code></td><td>Penyimpanan seluruh paket.</td></tr></tbody></table></div>
+			<h3 style="margin:24px 0 12px">Menu aplikasi</h3>
+			<div class="table-wrap"><table><thead><tr><th>Menu</th><th>Fungsi</th><th>Method</th></tr></thead><tbody><tr><td>1</td><td>Menambahkan paket</td><td><code>tambahPaketBaru()</code></td></tr><tr><td>2</td><td>Menghitung berat volumetrik dan berat tagihan</td><td><code>menuHitungBerat()</code></td></tr><tr><td>3</td><td>Menghitung biaya</td><td><code>menuHitungBiaya()</code></td></tr><tr><td>4</td><td>Mencari nomor paket</td><td><code>menuCariPaket()</code></td></tr><tr><td>5</td><td>Mengubah status pengiriman</td><td><code>menuUbahStatus()</code></td></tr><tr><td>6</td><td>Menampilkan berdasarkan status</td><td><code>menuTampilkanBerdasarkanStatus()</code></td></tr><tr><td>7</td><td>Jumlah per zona, total berat, dan pendapatan</td><td><code>menuRekapitulasi()</code></td></tr><tr><td>8</td><td>Menentukan biaya tertinggi</td><td><code>menuBiayaTertinggi()</code></td></tr><tr><td>9</td><td>Tampilkan semua paket</td><td><code>tampilkanSemua()</code></td></tr><tr><td>0</td><td>Keluar</td><td><code>jalankanMenu()</code> berhenti</td></tr></tbody></table></div>
+		</section>
+
+		<section class="section" id="v2-class" aria-labelledby="judul-v2-class">
+			<div class="section-heading">
+				<p class="eyebrow">UAS · 3 · Class Diagram</p>
+				<h2 id="judul-v2-class">Struktur class dan inheritance</h2>
+			</div>
+			<div class="table-wrap" style="padding:14px;overflow-x:auto"><svg viewBox="0 0 1110 683" role="img" aria-label="Class diagram sistem perhitungan biaya pengiriman paket versi 2.0" font-family="Consolas, 'Courier New', monospace" style="min-width:900px;width:100%;height:auto">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#456341"/></marker></defs>
+<rect x="470" y="20" width="380" height="465" rx="6" fill="#f8faf7" stroke="#456341" stroke-width="1.5"/>
+<text x="660.0" y="40" text-anchor="middle" font-size="11" fill="#607373">&lt;&lt;abstract&gt;&gt;</text>
+<text x="660.0" y="56" text-anchor="middle" font-size="14" font-weight="700" fill="#173333" font-style="italic">Paket</text>
+<line x1="470" y1="66" x2="850" y2="66" stroke="#456341"/>
+<text x="480" y="84" font-size="12" fill="#173333"># nomorPaket : string</text>
+<text x="480" y="101" font-size="12" fill="#173333"># beratAktual : double</text>
+<text x="480" y="118" font-size="12" fill="#173333"># panjang, lebar, tinggi : double</text>
+<text x="480" y="135" font-size="12" fill="#173333"># zona : char</text>
+<text x="480" y="152" font-size="12" fill="#173333"># nilaiBarang : double</text>
+<text x="480" y="169" font-size="12" fill="#173333"># pakaiAsuransi : bool</text>
+<text x="480" y="186" font-size="12" fill="#173333"># status : StatusPengiriman</text>
+<text x="480" y="203" font-size="12" fill="#173333"># totalBiaya : double</text>
+<line x1="470" y1="216" x2="850" y2="216" stroke="#456341"/>
+<text x="480" y="234" font-size="12" fill="#173333"># tarifPerKg() : double</text>
+<text x="480" y="251" font-size="12" fill="#173333"># biayaTambahan(double) : double {abstract}</text>
+<text x="480" y="268" font-size="12" fill="#173333">+ jenisLayanan() : string {abstract}</text>
+<text x="480" y="285" font-size="12" fill="#173333">+ beratVolumetrik() : double</text>
+<text x="480" y="302" font-size="12" fill="#173333">+ beratTagihan() : double</text>
+<text x="480" y="319" font-size="12" fill="#173333">+ biayaDasar() : double</text>
+<text x="480" y="336" font-size="12" fill="#173333">+ biayaLayanan() : double</text>
+<text x="480" y="353" font-size="12" fill="#173333">+ biayaAsuransi() : double</text>
+<text x="480" y="370" font-size="12" fill="#173333">+ hitungTotalBiaya() : double</text>
+<text x="480" y="387" font-size="12" fill="#173333">+ getNomor() / getZona()</text>
+<text x="480" y="404" font-size="12" fill="#173333">+ getTotalBiaya() / getBeratAktual()</text>
+<text x="480" y="421" font-size="12" fill="#173333">+ getStatus() / setStatus(s)</text>
+<text x="480" y="438" font-size="12" fill="#173333">+ menggunakanBeratVolumetrik() : bool</text>
+<text x="480" y="455" font-size="12" fill="#173333">+ tampilkanBerat() / tampilkanBiaya()</text>
+<text x="480" y="472" font-size="12" fill="#173333">+ tampilkanRincian()</text>
+<rect x="20" y="20" width="400" height="296" rx="6" fill="#fff" stroke="#456341" stroke-width="1.5"/>
+<text x="220.0" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#173333">PengirimanManager</text>
+<line x1="20" y1="50" x2="420" y2="50" stroke="#456341"/>
+<text x="30" y="68" font-size="12" fill="#173333">- daftarPaket : vector&lt;unique_ptr&lt;Paket&gt;&gt;</text>
+<line x1="20" y1="81" x2="420" y2="81" stroke="#456341"/>
+<text x="30" y="99" font-size="12" fill="#173333">- cariPaket(nomor) : Paket*</text>
+<text x="30" y="116" font-size="12" fill="#173333">- mintaDanCariPaket() : Paket*</text>
+<text x="30" y="133" font-size="12" fill="#173333">+ tambahPaket(Paket*)</text>
+<text x="30" y="150" font-size="12" fill="#173333">+ tambahPaketBaru()</text>
+<text x="30" y="167" font-size="12" fill="#173333">+ menuHitungBerat()</text>
+<text x="30" y="184" font-size="12" fill="#173333">+ menuHitungBiaya()</text>
+<text x="30" y="201" font-size="12" fill="#173333">+ menuCariPaket()</text>
+<text x="30" y="218" font-size="12" fill="#173333">+ menuUbahStatus()</text>
+<text x="30" y="235" font-size="12" fill="#173333">+ menuTampilkanBerdasarkanStatus()</text>
+<text x="30" y="252" font-size="12" fill="#173333">+ menuRekapitulasi()</text>
+<text x="30" y="269" font-size="12" fill="#173333">+ menuBiayaTertinggi()</text>
+<text x="30" y="286" font-size="12" fill="#173333">+ tampilkanSemua(filterStatus)</text>
+<text x="30" y="303" font-size="12" fill="#173333">+ jalankanMenu()</text>
+<rect x="890" y="20" width="200" height="128" rx="6" fill="#edf3eb" stroke="#456341" stroke-width="1.5"/>
+<text x="990.0" y="40" text-anchor="middle" font-size="11" fill="#607373">&lt;&lt;enum class&gt;&gt;</text>
+<text x="990.0" y="56" text-anchor="middle" font-size="14" font-weight="700" fill="#173333">StatusPengiriman</text>
+<line x1="890" y1="66" x2="1090" y2="66" stroke="#456341"/>
+<text x="900" y="84" font-size="12" fill="#173333">Diproses</text>
+<text x="900" y="101" font-size="12" fill="#173333">Dikirim</text>
+<text x="900" y="118" font-size="12" fill="#173333">Terkirim</text>
+<text x="900" y="135" font-size="12" fill="#173333">Dibatalkan</text>
+<rect x="20" y="376" width="400" height="179" rx="6" fill="#edf3eb" stroke="#456341" stroke-width="1.5"/>
+<text x="220.0" y="396" text-anchor="middle" font-size="11" fill="#607373">&lt;&lt;struct&gt;&gt;</text>
+<text x="220.0" y="412" text-anchor="middle" font-size="14" font-weight="700" fill="#173333">RekapPengiriman</text>
+<line x1="20" y1="422" x2="420" y2="422" stroke="#456341"/>
+<text x="30" y="440" font-size="12" fill="#173333">zonaA, zonaB, zonaC : int</text>
+<text x="30" y="457" font-size="12" fill="#173333">reguler, prioritas : int</text>
+<text x="30" y="474" font-size="12" fill="#173333">menggunakanBeratVolumetrik : int</text>
+<text x="30" y="491" font-size="12" fill="#173333">totalBeratAktual : double</text>
+<text x="30" y="508" font-size="12" fill="#173333">totalBeratTagihan : double</text>
+<text x="30" y="525" font-size="12" fill="#173333">totalAsuransi : double</text>
+<text x="30" y="542" font-size="12" fill="#173333">totalPendapatan : double</text>
+<rect x="420" y="585" width="240" height="78" rx="6" fill="#fff" stroke="#456341" stroke-width="1.5"/>
+<text x="540.0" y="605" text-anchor="middle" font-size="14" font-weight="700" fill="#173333">PaketReguler</text>
+<line x1="420" y1="615" x2="660" y2="615" stroke="#456341"/>
+<text x="430" y="633" font-size="12" fill="#173333"># biayaTambahan() : 0</text>
+<text x="430" y="650" font-size="12" fill="#173333">+ jenisLayanan() : &quot;Reguler&quot;</text>
+<rect x="690" y="585" width="260" height="78" rx="6" fill="#fff" stroke="#456341" stroke-width="1.5"/>
+<text x="820.0" y="605" text-anchor="middle" font-size="14" font-weight="700" fill="#173333">PaketPrioritas</text>
+<line x1="690" y1="615" x2="950" y2="615" stroke="#456341"/>
+<text x="700" y="633" font-size="12" fill="#173333"># biayaTambahan() : 40% x dasar</text>
+<text x="700" y="650" font-size="12" fill="#173333">+ jenisLayanan() : &quot;Prioritas&quot;</text>
+<polygon points="660,485 650,501 670,501" fill="#fff" stroke="#456341" stroke-width="1.5"/>
+<path d="M660,501 V555 M540,585 V555 H820 V585" fill="none" stroke="#456341" stroke-width="1.5"/>
+<text x="672" y="549" font-size="11" fill="#607373">inheritance (public)</text>
+<path d="M420,170 H470" stroke="#456341" stroke-width="1.5" fill="none"/>
+<polygon points="420,170 432,164 444,170 432,176" fill="#456341"/>
+<text x="424" y="160" font-size="11" fill="#607373">1</text><text x="438" y="190" font-size="11" fill="#607373">0..*</text>
+<path d="M850,70 H890" stroke="#456341" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+<path d="M220,316 V376" stroke="#456341" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#arr)"/>
+<text x="230" y="362" font-size="11" fill="#607373">«use» (menuRekapitulasi)</text>
+</svg></div>
+			<div class="grid grid-three" style="margin-top:16px">
+				<article class="card"><span class="card-label">Parent class</span><h3>Paket (abstract)</h3><p>Menyimpan data dan perhitungan yang sama untuk semua paket. Memiliki dua method abstrak, <code>biayaTambahan()</code> dan <code>jenisLayanan()</code>, sehingga tidak dapat dibuat objeknya langsung.</p></article>
+				<article class="card"><span class="card-label">Child class</span><h3>PaketReguler dan PaketPrioritas</h3><p>Mewarisi <code>Paket</code> secara public. <code>PaketReguler</code> mengembalikan biaya tambahan 0, sedangkan <code>PaketPrioritas</code> mengembalikan 40% dari biaya dasar.</p></article>
+				<article class="card"><span class="card-label">Relasi</span><h3>PengirimanManager</h3><p>Memiliki (composition) banyak <code>Paket</code> melalui <code>vector&lt;unique_ptr&lt;Paket&gt;&gt;</code>, menggunakan <code>RekapPengiriman</code> saat rekapitulasi, dan <code>Paket</code> memakai enum <code>StatusPengiriman</code>.</p></article>
+			</div>
+		</section>
+
+		<section class="section" id="v2-array" aria-labelledby="judul-v2-array">
+			<div class="section-heading">
+				<p class="eyebrow">UAS · 4 · Implementasi Array</p>
+				<h2 id="judul-v2-array">Penyimpanan paket dalam vector</h2>
+				<p>Data paket disimpan dalam array dinamis <code>std::vector</code>. Vector menyimpan pointer pintar <code>unique_ptr&lt;Paket&gt;</code> agar objek turunan (<code>PaketReguler</code>, <code>PaketPrioritas</code>) dapat disimpan dalam satu daftar tanpa terpotong (object slicing), dan memorinya dilepas otomatis.</p>
+			</div>
+			<div class="grid grid-two">
+				<article class="card"><span class="card-label">Struktur</span><h3>Deklarasi</h3><pre class="code-placeholder">class PengirimanManager {
+private:
+    vector&lt;unique_ptr&lt;Paket&gt; &gt; daftarPaket;
+    ...</pre></article>
+				<article class="card"><span class="card-label">Tambah</span><h3>Menambah elemen</h3><pre class="code-placeholder">void tambahPaket(Paket* paket) {
+    daftarPaket.push_back(unique_ptr&lt;Paket&gt;(paket));
+}</pre><p>Dipanggil dari <code>tambahPaketBaru()</code> dengan <code>new PaketReguler(...)</code> atau <code>new PaketPrioritas(...)</code> setelah semua input valid dan nomor paket belum terdaftar.</p></article>
+				<article class="card"><span class="card-label">Telusur</span><h3>Menelusuri semua elemen</h3><pre class="code-placeholder">for (size_t i = 0; i &lt; daftarPaket.size(); ++i) {
+    const Paket&amp; p = *daftarPaket[i];
+    ...
+}</pre><p>Dipakai pada <code>tampilkanSemua()</code>, <code>menuRekapitulasi()</code>, dan <code>menuBiayaTertinggi()</code>.</p></article>
+				<article class="card"><span class="card-label">Cari</span><h3>Pencarian linear</h3><pre class="code-placeholder">Paket* cariPaket(const string&amp; nomor) const {
+    for (size_t i = 0; i &lt; daftarPaket.size(); ++i) {
+        if (daftarPaket[i]-&gt;getNomor() == nomor)
+            return daftarPaket[i].get();
+    }
+    return nullptr;
+}</pre></article>
+				<article class="card"><span class="card-label">Ubah</span><h3>Mengubah elemen</h3><pre class="code-placeholder">Paket* p = mintaDanCariPaket();
+if (p == nullptr) return;
+...
+p-&gt;setStatus(static_cast&lt;StatusPengiriman&gt;(s - 1));</pre><p>Paket dicari lebih dulu, lalu statusnya diubah lewat setter.</p></article>
+				<article class="card"><span class="card-label">Kondisi kosong dan penuh</span><h3>Penanganan</h3>
+					<ul><li><strong>Kosong:</strong> <code>menuRekapitulasi()</code> dan <code>menuBiayaTertinggi()</code> memeriksa <code>daftarPaket.empty()</code> dan menampilkan “Belum ada paket.”; <code>tampilkanSemua()</code> menampilkan “(Tidak ada paket)”; pencarian pada daftar kosong menghasilkan “Paket tidak ditemukan.”</li><li><strong>Penuh:</strong> vector tumbuh otomatis sehingga tidak memiliki kapasitas tetap; batasnya adalah memori komputer. Yang ditolak adalah nomor paket duplikat.</li></ul></article>
+			</div>
+		</section>
+
+		<section class="section" id="v2-oop" aria-labelledby="judul-v2-oop">
+			<div class="section-heading">
+				<p class="eyebrow">UAS · 5 · Implementasi OOP</p>
+				<h2 id="judul-v2-oop">Parent, child, dan encapsulation</h2>
+			</div>
+			<div class="grid grid-two">
+				<article class="card"><span class="card-label">Parent</span><h3>class Paket</h3><pre class="code-placeholder">class Paket {
+protected:
+    string nomorPaket;
+    double beratAktual;
+    double panjang, lebar, tinggi;
+    char zona;
+    double nilaiBarang;
+    bool pakaiAsuransi;
+    StatusPengiriman status;
+    double totalBiaya;
+    virtual double biayaTambahan(double biayaDasarPaket) const = 0;
+public:
+    Paket(const string&amp; nomor, double nilai, double berat,
+          double p, double l, double t, char z, bool asuransi);
+    virtual ~Paket() {{}}
+    virtual string jenisLayanan() const = 0;
+    ...
+}};</pre></article>
+				<article class="card"><span class="card-label">Child</span><h3>PaketReguler dan PaketPrioritas</h3><pre class="code-placeholder">class PaketPrioritas : public Paket {
+protected:
+    double biayaTambahan(double biayaDasarPaket) const override {
+        return 0.40 * biayaDasarPaket;
+    }
+public:
+    PaketPrioritas(const string&amp; nomor, double nilai, double berat,
+                   double p, double l, double t, char z, bool asuransi)
+        : Paket(nomor, nilai, berat, p, l, t, z, asuransi) {
+        hitungTotalBiaya();
+    }
+    string jenisLayanan() const override { return &quot;Prioritas&quot;; }
+};</pre></article>
+			</div>
+			<div class="table-wrap"><table><thead><tr><th>Konsep</th><th>Penerapan pada program</th></tr></thead><tbody><tr><td>Parent class</td><td><code>Paket</code> (abstract): atribut dan perhitungan bersama.</td></tr><tr><td>Child class</td><td><code>PaketReguler</code> dan <code>PaketPrioritas</code> (<code>public Paket</code>).</td></tr><tr><td>Constructor</td><td>Constructor <code>Paket</code> memakai initialization list dan mengisi status awal <code>Diproses</code>. Constructor child memanggil constructor parent lalu <code>hitungTotalBiaya()</code>.</td></tr><tr><td>Atribut</td><td>Data paket pada <code>Paket</code>; <code>daftarPaket</code> pada <code>PengirimanManager</code>.</td></tr><tr><td>Method</td><td>Perhitungan (<code>beratTagihan()</code>, <code>biayaDasar()</code>, <code>biayaAsuransi()</code>), tampilan (<code>tampilkanBiaya()</code>), dan pengelolaan (<code>menu...()</code>).</td></tr><tr><td>Encapsulation</td><td>Atribut <code>protected</code> dan <code>tarifPerKg()</code> tidak dapat diakses dari luar; <code>daftarPaket</code>, <code>cariPaket()</code>, dan <code>mintaDanCariPaket()</code> bersifat <code>private</code>. Data dibaca lewat getter (<code>getNomor()</code>, <code>getZona()</code>, <code>getTotalBiaya()</code>, ...) dan status diubah lewat <code>setStatus()</code>.</td></tr><tr><td>Polymorphism</td><td><code>biayaTambahan()</code> dan <code>jenisLayanan()</code> bersifat virtual; method yang dijalankan bergantung pada jenis objek sebenarnya. Destructor <code>virtual</code> menjamin objek turunan dihapus dengan benar.</td></tr><tr><td>Object</td><td><code>PengirimanManager manager;</code> di <code>main()</code>; <code>new PaketReguler(...)</code> atau <code>new PaketPrioritas(...)</code> pada <code>tambahPaketBaru()</code>, dimiliki oleh <code>unique_ptr</code>.</td></tr></tbody></table></div>
+			<details class="callout" style="margin-top:16px"><summary><strong>Lihat kode lengkap Versi 2.0</strong></summary><pre class="code-placeholder" style="margin-top:12px;max-height:560px">#include &lt;algorithm&gt;
+#include &lt;cctype&gt;
+#include &lt;cmath&gt;
+#include &lt;iomanip&gt;
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;limits&gt;
+#include &lt;memory&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+struct RekapPengiriman {
+    int zonaA = 0;
+    int zonaB = 0;
+    int zonaC = 0;
+    int reguler = 0;
+    int prioritas = 0;
+    int menggunakanBeratVolumetrik = 0;
+    double totalBeratAktual = 0;
+    double totalBeratTagihan = 0;
+    double totalAsuransi = 0;
+    double totalPendapatan = 0;
+    double biayaTertinggi = -1;
+    string nomorPaketBiayaTertinggi;
+};
+
+//parent class
+
+enum class StatusPengiriman { Diproses, Dikirim, Terkirim, Dibatalkan };
+
+string statusKeString(StatusPengiriman s) {
+    switch (s) {
+        case StatusPengiriman::Diproses:   return &quot;Diproses&quot;;
+        case StatusPengiriman::Dikirim:    return &quot;Dikirim&quot;;
+        case StatusPengiriman::Terkirim:   return &quot;Terkirim&quot;;
+        case StatusPengiriman::Dibatalkan: return &quot;Dibatalkan&quot;;
+    }
+    return &quot;-&quot;;
+}
+
+// Parent class
+class Paket {
+protected:
+    string nomorPaket;
+    double beratAktual;
+    double panjang, lebar, tinggi;
+    char zona;
+    double nilaiBarang;
+    bool pakaiAsuransi;
+    StatusPengiriman status;
+    double totalBiaya;
+
+    double tarifPerKg() const {
+        if (zona == &#x27;A&#x27;) return 8000;
+        if (zona == &#x27;B&#x27;) return 12000;
+        return 18000;
+    }
+    virtual double biayaTambahan(double biayaDasarPaket) const = 0;
+
+public:
+    Paket(const string&amp; nomor, double nilai, double berat, double p, double l,
+          double t, char z, bool asuransi)
+        : nomorPaket(nomor), beratAktual(berat), panjang(p), lebar(l),
+          tinggi(t), zona(z), nilaiBarang(nilai), pakaiAsuransi(asuransi),
+          status(StatusPengiriman::Diproses), totalBiaya(0) {}
+    virtual ~Paket() {}
+
+    virtual string jenisLayanan() const = 0;
+
+    double beratVolumetrik() const { return (panjang * lebar * tinggi) / 6000; }
+    double beratTagihan() const { return ceil(max(beratAktual, beratVolumetrik())); }
+    double biayaDasar() const { return beratTagihan() * tarifPerKg(); }
+    double biayaLayanan() const { return biayaTambahan(biayaDasar()); }
+    double biayaAsuransi() const {
+        return pakaiAsuransi ? max(0.01 * nilaiBarang, 5000.0) : 0.0;
+    }
+    double hitungTotalBiaya() {
+        totalBiaya = biayaDasar() + biayaLayanan() + biayaAsuransi();
+        return totalBiaya;
+    }
+
+    const string&amp; getNomor() const { return nomorPaket; }
+    char getZona() const { return zona; }
+    double getTotalBiaya() const { return totalBiaya; }
+    StatusPengiriman getStatus() const { return status; }
+    void setStatus(StatusPengiriman s) { status = s; }
+
+    double getBeratAktual() const { return beratAktual; }
+    bool menggunakanBeratVolumetrik() const { return beratVolumetrik() &gt; beratAktual; }
+
+    // Fitur 2: tampilkan berat volumetrik dan berat tagihan
+    void tampilkanBerat() const {
+        cout &lt;&lt; &quot;\n--- Berat Paket &quot; &lt;&lt; nomorPaket &lt;&lt; &quot; ---&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Berat aktual: &quot; &lt;&lt; beratAktual &lt;&lt; &quot; kg&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Dimensi (P x L x T): &quot; &lt;&lt; panjang &lt;&lt; &quot; x &quot; &lt;&lt; lebar
+             &lt;&lt; &quot; x &quot; &lt;&lt; tinggi &lt;&lt; &quot; cm&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Berat volumetrik: &quot; &lt;&lt; beratVolumetrik() &lt;&lt; &quot; kg&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Berat tagihan: &quot; &lt;&lt; beratTagihan() &lt;&lt; &quot; kg&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Dasar penagihan: &quot;
+             &lt;&lt; (menggunakanBeratVolumetrik() ? &quot;Berat volumetrik&quot; : &quot;Berat aktual&quot;)
+             &lt;&lt; endl;
+    }
+
+    // Fitur 3: tampilkan rincian biaya
+    void tampilkanBiaya() const {
+        cout &lt;&lt; &quot;\n--- Rincian Biaya Paket &quot; &lt;&lt; nomorPaket &lt;&lt; &quot; ---&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Jenis layanan: &quot; &lt;&lt; jenisLayanan() &lt;&lt; endl;
+        cout &lt;&lt; &quot;Zona tujuan: &quot; &lt;&lt; zona &lt;&lt; endl;
+        cout &lt;&lt; &quot;Berat tagihan: &quot; &lt;&lt; beratTagihan() &lt;&lt; &quot; kg&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Biaya dasar: Rp &quot; &lt;&lt; biayaDasar() &lt;&lt; endl;
+        cout &lt;&lt; &quot;Biaya tambahan pelayanan: Rp &quot; &lt;&lt; biayaLayanan() &lt;&lt; endl;
+        cout &lt;&lt; &quot;Biaya asuransi: Rp &quot; &lt;&lt; biayaAsuransi() &lt;&lt; endl;
+        cout &lt;&lt; &quot;Total biaya: Rp &quot; &lt;&lt; totalBiaya &lt;&lt; endl;
+    }
+
+    void tampilkanRincian() const {
+        cout &lt;&lt; &quot;\n--- Detail Paket &quot; &lt;&lt; nomorPaket &lt;&lt; &quot; ---&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Jenis layanan: &quot; &lt;&lt; jenisLayanan() &lt;&lt; endl;
+        cout &lt;&lt; &quot;Status pengiriman: &quot; &lt;&lt; statusKeString(status) &lt;&lt; endl;
+        cout &lt;&lt; &quot;Zona tujuan: &quot; &lt;&lt; zona &lt;&lt; endl;
+        cout &lt;&lt; &quot;Berat aktual: &quot; &lt;&lt; beratAktual &lt;&lt; &quot; kg&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Berat tagihan: &quot; &lt;&lt; beratTagihan() &lt;&lt; &quot; kg&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Total biaya: Rp &quot; &lt;&lt; totalBiaya &lt;&lt; endl;
+    }
+};
+
+// Child class: tarif reguler
+class PaketReguler : public Paket {
+protected:
+    double biayaTambahan(double) const override { return 0; }
+public:
+    PaketReguler(const string&amp; nomor, double nilai, double berat, double p,
+                 double l, double t, char z, bool asuransi)
+        : Paket(nomor, nilai, berat, p, l, t, z, asuransi) {
+        hitungTotalBiaya();
+    }
+    string jenisLayanan() const override { return &quot;Reguler&quot;; }
+};
+// Child class: tambahan biaya prioritas 40%
+class PaketPrioritas : public Paket {
+protected:
+    double biayaTambahan(double biayaDasarPaket) const override {
+        return 0.40 * biayaDasarPaket;
+    }
+public:
+    PaketPrioritas(const string&amp; nomor, double nilai, double berat, double p,
+                   double l, double t, char z, bool asuransi)
+        : Paket(nomor, nilai, berat, p, l, t, z, asuransi) {
+        hitungTotalBiaya();
+    }
+    string jenisLayanan() const override { return &quot;Prioritas&quot;; }
+};
+
+// Helper input: membaca angka, gagal jika bukan angka / negatif / (nol bila tidak boleh)
+bool bacaAngka(const string&amp; label, double&amp; nilai, bool bolehNol) {
+    cout &lt;&lt; label;
+    if (!(cin &gt;&gt; nilai) || !isfinite(nilai) || nilai &lt; 0 || (!bolehNol &amp;&amp; nilai == 0)) {
+        cin.clear();
+        cin.ignore(numeric_limits&lt;streamsize&gt;::max(), &#x27;\n&#x27;);
+        return false;
+    }
+    return true;
+}
+
+// penyimpanan paket dan status pengiriman
+class PengirimanManager {
+private:
+    vector&lt;unique_ptr&lt;Paket&gt; &gt; daftarPaket;
+
+    Paket* cariPaket(const string&amp; nomor) const {
+        for (size_t i = 0; i &lt; daftarPaket.size(); ++i) {
+            if (daftarPaket[i]-&gt;getNomor() == nomor) return daftarPaket[i].get();
+        }
+        return nullptr;
+    }
+
+    // Meminta nomor paket lalu mencari; mengembalikan nullptr bila tidak ada
+    Paket* mintaDanCariPaket() const {
+        string nomor;
+        cout &lt;&lt; &quot;Masukkan Nomor Paket: &quot;;
+        cin &gt;&gt; nomor;
+        Paket* p = cariPaket(nomor);
+        if (p == nullptr) cout &lt;&lt; &quot;Paket tidak ditemukan.&quot; &lt;&lt; endl;
+        return p;
+    }
+
+public:
+    void tambahPaket(Paket* paket) { daftarPaket.push_back(unique_ptr&lt;Paket&gt;(paket)); }
+
+    // Fitur 1: menambahkan paket (input data dipindahkan dari main)
+    void tambahPaketBaru() {
+        string nomor_paket;
+        double nilai_barang, berat_aktual, panjang, lebar, tinggi;
+        char zona_tujuan, pilihan_asuransi;
+        int jenis_pelayanan;
+
+        cout &lt;&lt; &quot;\n=== Tambah Paket Baru ===&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Masukkan Nomor Paket: &quot;;
+        if (!(cin &gt;&gt; nomor_paket)) {
+            cin.clear();
+            cout &lt;&lt; &quot;Nomor paket tidak valid.&quot; &lt;&lt; endl;
+            return;
+        }
+        if (cariPaket(nomor_paket) != nullptr) {
+            cout &lt;&lt; &quot;Nomor paket sudah terdaftar.&quot; &lt;&lt; endl;
+            return;
+        }
+        if (!bacaAngka(&quot;Masukkan nilai Barang (Rp): &quot;, nilai_barang, true)) {
+            cout &lt;&lt; &quot;Nilai barang harus berupa angka yang tidak negatif.&quot; &lt;&lt; endl;
+            return;
+        }
+        if (!bacaAngka(&quot;Masukkan Berat Aktual (kg): &quot;, berat_aktual, false)) {
+            cout &lt;&lt; &quot;Berat aktual harus berupa angka lebih dari 0.&quot; &lt;&lt; endl;
+            return;
+        }
+        if (!bacaAngka(&quot;Masukkan Panjang (cm): &quot;, panjang, false)) {
+            cout &lt;&lt; &quot;Panjang harus berupa angka lebih dari 0.&quot; &lt;&lt; endl;
+            return;
+        }
+        if (!bacaAngka(&quot;Masukkan Lebar (cm): &quot;, lebar, false)) {
+            cout &lt;&lt; &quot;Lebar harus berupa angka lebih dari 0.&quot; &lt;&lt; endl;
+            return;
+        }
+        if (!bacaAngka(&quot;Masukkan Tinggi (cm): &quot;, tinggi, false)) {
+            cout &lt;&lt; &quot;Tinggi harus berupa angka lebih dari 0.&quot; &lt;&lt; endl;
+            return;
+        }
+
+        cout &lt;&lt; &quot;Masukkan Zona Tujuan (A/B/C): &quot;;
+        if (!(cin &gt;&gt; zona_tujuan)) {
+            cin.clear();
+            cout &lt;&lt; &quot;Zona tujuan tidak valid.&quot; &lt;&lt; endl;
+            return;
+        }
+        zona_tujuan = static_cast&lt;char&gt;(toupper(static_cast&lt;unsigned char&gt;(zona_tujuan)));
+        if (zona_tujuan != &#x27;A&#x27; &amp;&amp; zona_tujuan != &#x27;B&#x27; &amp;&amp; zona_tujuan != &#x27;C&#x27;) {
+            cout &lt;&lt; &quot;Zona tujuan harus A, B, atau C.&quot; &lt;&lt; endl;
+            return;
+        }
+
+        cout &lt;&lt; &quot;Jenis Pelayanan (1. Reguler, 2. Prioritas): &quot;;
+        if (!(cin &gt;&gt; jenis_pelayanan) || (jenis_pelayanan != 1 &amp;&amp; jenis_pelayanan != 2)) {
+            cin.clear();
+            cin.ignore(numeric_limits&lt;streamsize&gt;::max(), &#x27;\n&#x27;);
+            cout &lt;&lt; &quot;Jenis pelayanan harus 1 (Reguler) atau 2 (Prioritas).&quot; &lt;&lt; endl;
+            return;
+        }
+
+        cout &lt;&lt; &quot;Apakah ingin menggunakan asuransi? (Y/N): &quot;;
+        if (!(cin &gt;&gt; pilihan_asuransi)) {
+            cin.clear();
+            cout &lt;&lt; &quot;Pilihan asuransi tidak valid.&quot; &lt;&lt; endl;
+            return;
+        }
+        pilihan_asuransi = static_cast&lt;char&gt;(toupper(static_cast&lt;unsigned char&gt;(pilihan_asuransi)));
+        if (pilihan_asuransi != &#x27;Y&#x27; &amp;&amp; pilihan_asuransi != &#x27;N&#x27;) {
+            cout &lt;&lt; &quot;Pilihan asuransi harus Y atau N.&quot; &lt;&lt; endl;
+            return;
+        }
+
+        if (jenis_pelayanan == 1) {
+            tambahPaket(new PaketReguler(nomor_paket, nilai_barang, berat_aktual,
+                panjang, lebar, tinggi, zona_tujuan, pilihan_asuransi == &#x27;Y&#x27;));
+        } else {
+            tambahPaket(new PaketPrioritas(nomor_paket, nilai_barang, berat_aktual,
+                panjang, lebar, tinggi, zona_tujuan, pilihan_asuransi == &#x27;Y&#x27;));
+        }
+        cout &lt;&lt; &quot;Paket &quot; &lt;&lt; nomor_paket &lt;&lt; &quot; berhasil ditambahkan.&quot; &lt;&lt; endl;
+    }
+
+    // Fitur 2: berat volumetrik dan berat tagihan
+    void menuHitungBerat() const {
+        Paket* p = mintaDanCariPaket();
+        if (p != nullptr) p-&gt;tampilkanBerat();
+    }
+
+    // Fitur 3: hitung biaya
+    void menuHitungBiaya() const {
+        Paket* p = mintaDanCariPaket();
+        if (p != nullptr) p-&gt;tampilkanBiaya();
+    }
+
+    // Fitur 4: cari nomor paket
+    void menuCariPaket() const {
+        Paket* p = mintaDanCariPaket();
+        if (p != nullptr) p-&gt;tampilkanRincian();
+    }
+
+    // Fitur 5: ubah status pengiriman
+    void menuUbahStatus() {
+        Paket* p = mintaDanCariPaket();
+        if (p == nullptr) return;
+        cout &lt;&lt; &quot;Status saat ini: &quot; &lt;&lt; statusKeString(p-&gt;getStatus()) &lt;&lt; endl;
+        cout &lt;&lt; &quot;1. Diproses  2. Dikirim  3. Terkirim  4. Dibatalkan&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Pilih status baru: &quot;;
+        int s;
+        if (cin &gt;&gt; s &amp;&amp; s &gt;= 1 &amp;&amp; s &lt;= 4) {
+            p-&gt;setStatus(static_cast&lt;StatusPengiriman&gt;(s - 1));
+            cout &lt;&lt; &quot;Status diubah menjadi &quot; &lt;&lt; statusKeString(p-&gt;getStatus()) &lt;&lt; &quot;.&quot; &lt;&lt; endl;
+        } else {
+            cin.clear();
+            cin.ignore(numeric_limits&lt;streamsize&gt;::max(), &#x27;\n&#x27;);
+            cout &lt;&lt; &quot;Pilihan status tidak valid.&quot; &lt;&lt; endl;
+        }
+    }
+
+    // Fitur 6: tampilkan berdasarkan status
+    void menuTampilkanBerdasarkanStatus() const {
+        cout &lt;&lt; &quot;1. Diproses  2. Dikirim  3. Terkirim  4. Dibatalkan&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Pilih status yang ditampilkan: &quot;;
+        int s;
+        if (cin &gt;&gt; s &amp;&amp; s &gt;= 1 &amp;&amp; s &lt;= 4) {
+            tampilkanSemua(s - 1);
+        } else {
+            cin.clear();
+            cin.ignore(numeric_limits&lt;streamsize&gt;::max(), &#x27;\n&#x27;);
+            cout &lt;&lt; &quot;Pilihan status tidak valid.&quot; &lt;&lt; endl;
+        }
+    }
+
+    // Fitur 7: jumlah per zona, total berat, dan pendapatan (dihitung dari data tersimpan)
+    void menuRekapitulasi() const {
+        if (daftarPaket.empty()) {
+            cout &lt;&lt; &quot;Belum ada paket.&quot; &lt;&lt; endl;
+            return;
+        }
+        RekapPengiriman rekap;
+        for (size_t i = 0; i &lt; daftarPaket.size(); ++i) {
+            const Paket&amp; p = *daftarPaket[i];
+            if (p.getZona() == &#x27;A&#x27;) ++rekap.zonaA;
+            else if (p.getZona() == &#x27;B&#x27;) ++rekap.zonaB;
+            else ++rekap.zonaC;
+            if (p.jenisLayanan() == &quot;Reguler&quot;) ++rekap.reguler;
+            else ++rekap.prioritas;
+            if (p.menggunakanBeratVolumetrik()) ++rekap.menggunakanBeratVolumetrik;
+            rekap.totalBeratAktual += p.getBeratAktual();
+            rekap.totalBeratTagihan += p.beratTagihan();
+            rekap.totalAsuransi += p.biayaAsuransi();
+            rekap.totalPendapatan += p.getTotalBiaya();
+        }
+        cout &lt;&lt; &quot;\n========== REKAPITULASI PENGIRIMAN ==========&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Jumlah paket zona A: &quot; &lt;&lt; rekap.zonaA &lt;&lt; endl;
+        cout &lt;&lt; &quot;Jumlah paket zona B: &quot; &lt;&lt; rekap.zonaB &lt;&lt; endl;
+        cout &lt;&lt; &quot;Jumlah paket zona C: &quot; &lt;&lt; rekap.zonaC &lt;&lt; endl;
+        cout &lt;&lt; &quot;Jumlah paket reguler: &quot; &lt;&lt; rekap.reguler &lt;&lt; endl;
+        cout &lt;&lt; &quot;Jumlah paket prioritas: &quot; &lt;&lt; rekap.prioritas &lt;&lt; endl;
+        cout &lt;&lt; &quot;Total berat aktual: &quot; &lt;&lt; rekap.totalBeratAktual &lt;&lt; &quot; kg&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Total berat tagihan: &quot; &lt;&lt; rekap.totalBeratTagihan &lt;&lt; &quot; kg&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Paket menggunakan berat volumetrik: &quot;
+             &lt;&lt; rekap.menggunakanBeratVolumetrik &lt;&lt; endl;
+        cout &lt;&lt; &quot;Total asuransi: Rp &quot; &lt;&lt; rekap.totalAsuransi &lt;&lt; endl;
+        cout &lt;&lt; &quot;Total pendapatan: Rp &quot; &lt;&lt; rekap.totalPendapatan &lt;&lt; endl;
+    }
+
+    // Fitur 8: menentukan biaya tertinggi
+    void menuBiayaTertinggi() const {
+        if (daftarPaket.empty()) {
+            cout &lt;&lt; &quot;Belum ada paket.&quot; &lt;&lt; endl;
+            return;
+        }
+        const Paket* tertinggi = daftarPaket[0].get();
+        for (size_t i = 1; i &lt; daftarPaket.size(); ++i) {
+            if (daftarPaket[i]-&gt;getTotalBiaya() &gt; tertinggi-&gt;getTotalBiaya())
+                tertinggi = daftarPaket[i].get();
+        }
+        cout &lt;&lt; &quot;\nPaket dengan biaya tertinggi: &quot; &lt;&lt; tertinggi-&gt;getNomor()
+             &lt;&lt; &quot; (Rp &quot; &lt;&lt; tertinggi-&gt;getTotalBiaya() &lt;&lt; &quot;)&quot; &lt;&lt; endl;
+    }
+
+    // filterStatus = -1 menampilkan semua; 0..3 menampilkan status tertentu
+    void tampilkanSemua(int filterStatus = -1) const {
+        cout &lt;&lt; &quot;\n&quot; &lt;&lt; left &lt;&lt; setw(12) &lt;&lt; &quot;No. Paket&quot; &lt;&lt; setw(11) &lt;&lt; &quot;Layanan&quot;
+             &lt;&lt; setw(6) &lt;&lt; &quot;Zona&quot; &lt;&lt; setw(13) &lt;&lt; &quot;Status&quot; &lt;&lt; right
+             &lt;&lt; setw(16) &lt;&lt; &quot;Total Biaya (Rp)&quot; &lt;&lt; endl;
+        cout &lt;&lt; string(58, &#x27;-&#x27;) &lt;&lt; endl;
+        int jumlah = 0;
+        for (size_t i = 0; i &lt; daftarPaket.size(); ++i) {
+            const Paket&amp; p = *daftarPaket[i];
+            if (filterStatus != -1 &amp;&amp; static_cast&lt;int&gt;(p.getStatus()) != filterStatus)
+                continue;
+            ++jumlah;
+            cout &lt;&lt; left &lt;&lt; setw(12) &lt;&lt; p.getNomor() &lt;&lt; setw(11)
+                 &lt;&lt; p.jenisLayanan() &lt;&lt; setw(6) &lt;&lt; p.getZona() &lt;&lt; setw(13)
+                 &lt;&lt; statusKeString(p.getStatus()) &lt;&lt; right &lt;&lt; setw(16)
+                 &lt;&lt; p.getTotalBiaya() &lt;&lt; endl;
+        }
+        if (jumlah == 0) cout &lt;&lt; &quot;(Tidak ada paket)&quot; &lt;&lt; endl;
+    }
+
+    // Menu utama berisi 8 fitur wajib
+    void jalankanMenu() {
+        int pilihan = -1;
+        do {
+            cout &lt;&lt; &quot;\n===== SISTEM PERHITUNGAN BIAYA PENGIRIMAN PAKET =====&quot; &lt;&lt; endl;
+            cout &lt;&lt; &quot;1. Menambahkan paket&quot; &lt;&lt; endl;
+            cout &lt;&lt; &quot;2. Menghitung berat volumetrik dan berat tagihan&quot; &lt;&lt; endl;
+            cout &lt;&lt; &quot;3. Menghitung biaya&quot; &lt;&lt; endl;
+            cout &lt;&lt; &quot;4. Mencari nomor paket&quot; &lt;&lt; endl;
+            cout &lt;&lt; &quot;5. Mengubah status pengiriman&quot; &lt;&lt; endl;
+            cout &lt;&lt; &quot;6. Menampilkan berdasarkan status&quot; &lt;&lt; endl;
+            cout &lt;&lt; &quot;7. Menghitung jumlah per zona, total berat, dan pendapatan&quot; &lt;&lt; endl;
+            cout &lt;&lt; &quot;8. Menentukan biaya tertinggi&quot; &lt;&lt; endl;
+            cout &lt;&lt; &quot;9. Tampilkan semua paket&quot; &lt;&lt; endl;
+            cout &lt;&lt; &quot;0. Keluar&quot; &lt;&lt; endl;
+            cout &lt;&lt; &quot;Pilih menu: &quot;;
+            if (!(cin &gt;&gt; pilihan)) {
+                if (cin.eof()) break;
+                cin.clear();
+                cin.ignore(numeric_limits&lt;streamsize&gt;::max(), &#x27;\n&#x27;);
+                pilihan = -1;
+                cout &lt;&lt; &quot;Input tidak valid.&quot; &lt;&lt; endl;
+                continue;
+            }
+            switch (pilihan) {
+                case 1: tambahPaketBaru(); break;
+                case 2: menuHitungBerat(); break;
+                case 3: menuHitungBiaya(); break;
+                case 4: menuCariPaket(); break;
+                case 5: menuUbahStatus(); break;
+                case 6: menuTampilkanBerdasarkanStatus(); break;
+                case 7: menuRekapitulasi(); break;
+                case 8: menuBiayaTertinggi(); break;
+                case 9: tampilkanSemua(); break;
+                case 0: cout &lt;&lt; &quot;Terima kasih.&quot; &lt;&lt; endl; break;
+                default: cout &lt;&lt; &quot;Menu tidak tersedia.&quot; &lt;&lt; endl;
+            }
+        } while (pilihan != 0);
+    }
+};
+
+int main() {
+    cout &lt;&lt; fixed &lt;&lt; setprecision(2);
+    PengirimanManager manager;
+    manager.jalankanMenu();   // menu muncul di awal program
+    return 0;
+}</pre></details>
+		</section>
+
+		<section class="section" id="v2-fitur" aria-labelledby="judul-v2-fitur">
+			<div class="section-heading">
+				<p class="eyebrow">UAS · 6 · Fitur Aplikasi</p>
+				<h2 id="judul-v2-fitur">Penjelasan setiap menu</h2>
+				<p>Contoh keluaran di bawah berasal dari hasil menjalankan program V2.0 dengan data PKT001 (Prioritas, zona B, asuransi) dan PKT002 (Reguler, zona A, tanpa asuransi).</p>
+			</div>
+			<div class="grid grid-two"><article class="card"><span class="card-label">Menu 1</span><h3>Menambahkan paket</h3><p>Membaca 9 data paket dengan validasi di setiap langkah. Nomor paket yang sudah terdaftar ditolak. Objek dibuat sebagai PaketReguler atau PaketPrioritas sesuai pilihan layanan, lalu disimpan ke vector. <code>tambahPaketBaru()</code></p><pre class="code-placeholder">=== Tambah Paket Baru ===
+Masukkan Nomor Paket: PKT001
+Masukkan nilai Barang (Rp): 500000
+Masukkan Berat Aktual (kg): 2
+Masukkan Panjang (cm): 30
+Masukkan Lebar (cm): 20
+Masukkan Tinggi (cm): 10
+Masukkan Zona Tujuan (A/B/C): B
+Jenis Pelayanan (1. Reguler, 2. Prioritas): 2
+Apakah ingin menggunakan asuransi? (Y/N): Y
+Paket PKT001 berhasil ditambahkan.</pre></article><article class="card"><span class="card-label">Menu 2</span><h3>Menghitung berat volumetrik dan berat tagihan</h3><p>Mencari paket berdasarkan nomor, lalu menampilkan berat aktual, dimensi, berat volumetrik (P×L×T / 6000), berat tagihan (pembulatan ke atas), dan dasar penagihan. <code>menuHitungBerat()</code></p><pre class="code-placeholder">Masukkan Nomor Paket: PKT001
+
+--- Berat Paket PKT001 ---
+Berat aktual: 2.00 kg
+Dimensi (P x L x T): 30.00 x 20.00 x 10.00 cm
+Berat volumetrik: 1.00 kg
+Berat tagihan: 2.00 kg
+Dasar penagihan: Berat aktual</pre></article><article class="card"><span class="card-label">Menu 3</span><h3>Menghitung biaya</h3><p>Menampilkan biaya dasar, biaya tambahan layanan (0 untuk Reguler, 40% untuk Prioritas), biaya asuransi, dan total biaya paket. <code>menuHitungBiaya()</code></p><pre class="code-placeholder">Masukkan Nomor Paket: PKT001
+
+--- Rincian Biaya Paket PKT001 ---
+Jenis layanan: Prioritas
+Zona tujuan: B
+Berat tagihan: 2.00 kg
+Biaya dasar: Rp 24000.00
+Biaya tambahan pelayanan: Rp 9600.00
+Biaya asuransi: Rp 5000.00
+Total biaya: Rp 38600.00</pre></article><article class="card"><span class="card-label">Menu 4</span><h3>Mencari nomor paket</h3><p>Pencarian linear pada vector berdasarkan nomor paket. Jika ditemukan, rincian paket dan status ditampilkan; jika tidak, muncul pesan “Paket tidak ditemukan.” <code>menuCariPaket()</code></p><pre class="code-placeholder">Masukkan Nomor Paket: PKT001
+
+--- Detail Paket PKT001 ---
+Jenis layanan: Prioritas
+Status pengiriman: Diproses
+Zona tujuan: B
+Berat aktual: 2.00 kg
+Berat tagihan: 2.00 kg
+Total biaya: Rp 38600.00
+
+(nomor tidak terdaftar)
+Masukkan Nomor Paket: XXX
+Paket tidak ditemukan.</pre></article><article class="card"><span class="card-label">Menu 5</span><h3>Mengubah status pengiriman</h3><p>Mengubah status paket menjadi Diproses, Dikirim, Terkirim, atau Dibatalkan melalui setStatus(). Pilihan di luar 1–4 ditolak. <code>menuUbahStatus()</code></p><pre class="code-placeholder">Masukkan Nomor Paket: PKT002
+Status saat ini: Diproses
+1. Diproses  2. Dikirim  3. Terkirim  4. Dibatalkan
+Pilih status baru: 2
+Status diubah menjadi Dikirim.</pre></article><article class="card"><span class="card-label">Menu 6</span><h3>Menampilkan berdasarkan status</h3><p>Menampilkan tabel paket yang berstatus tertentu dengan memanggil tampilkanSemua(filterStatus). Jika tidak ada yang cocok, muncul “(Tidak ada paket)”. <code>menuTampilkanBerdasarkanStatus()</code></p><pre class="code-placeholder">1. Diproses  2. Dikirim  3. Terkirim  4. Dibatalkan
+Pilih status yang ditampilkan: 2
+
+No. Paket   Layanan    Zona  Status       Total Biaya (Rp)
+----------------------------------------------------------
+PKT002      Reguler    A     Dikirim              64000.00</pre></article><article class="card"><span class="card-label">Menu 7</span><h3>Menghitung jumlah per zona, total berat, dan pendapatan</h3><p>Menghitung ulang rekapitulasi dari seluruh paket tersimpan memakai struct RekapPengiriman: jumlah per zona dan layanan, total berat, jumlah paket berat volumetrik, total asuransi, dan total pendapatan. <code>menuRekapitulasi()</code></p><pre class="code-placeholder">========== REKAPITULASI PENGIRIMAN ==========
+Jumlah paket zona A: 1
+Jumlah paket zona B: 1
+Jumlah paket zona C: 0
+Jumlah paket reguler: 1
+Jumlah paket prioritas: 1
+Total berat aktual: 10.00 kg
+Total berat tagihan: 10.00 kg
+Paket menggunakan berat volumetrik: 0
+Total asuransi: Rp 5000.00
+Total pendapatan: Rp 102600.00</pre></article><article class="card"><span class="card-label">Menu 8</span><h3>Menentukan biaya tertinggi</h3><p>Menelusuri seluruh paket dan menampilkan nomor paket dengan total biaya terbesar. <code>menuBiayaTertinggi()</code></p><pre class="code-placeholder">Paket dengan biaya tertinggi: PKT002 (Rp 64000.00)</pre></article><article class="card"><span class="card-label">Menu 9</span><h3>Tampilkan semua paket</h3><p>Menampilkan seluruh paket dalam bentuk tabel (nomor, layanan, zona, status, total biaya). <code>tampilkanSemua()</code></p><pre class="code-placeholder">No. Paket   Layanan    Zona  Status       Total Biaya (Rp)
+----------------------------------------------------------
+PKT001      Prioritas  B     Diproses             38600.00
+PKT002      Reguler    A     Diproses             64000.00</pre></article><article class="card"><span class="card-label">Menu 0</span><h3>Keluar</h3><p>Mengakhiri perulangan do-while dan menutup program. Data yang tersimpan di memori tidak disimpan ke file. <code>jalankanMenu()</code></p><pre class="code-placeholder">Pilih menu: 0
+Terima kasih.</pre></article></div>
+		</section>
+
+		<section class="section" id="v2-pengujian" aria-labelledby="judul-v2-pengujian">
+			<div class="section-heading">
+				<p class="eyebrow">UAS · 7 · Pengujian</p>
+				<h2 id="judul-v2-pengujian">Hasil pengujian, kesalahan, dan perbaikan</h2>
+			</div>
+			<div class="table-wrap"><table><thead><tr><th>No</th><th>Skenario uji</th><th>Input</th><th>Hasil yang diharapkan</th><th>Hasil aktual</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td><span class="todo">[ harus diisi ]</span></td><td><span class="todo">[ harus diisi ]</span></td><td><span class="todo">[ harus diisi ]</span></td><td><span class="todo">[ harus diisi ]</span></td><td><span class="todo">[ harus diisi ]</span></td></tr><tr><td>2</td><td><span class="todo">[ harus diisi ]</span></td><td><span class="todo">[ harus diisi ]</span></td><td><span class="todo">[ harus diisi ]</span></td><td><span class="todo">[ harus diisi ]</span></td><td><span class="todo">[ harus diisi ]</span></td></tr><tr><td>3</td><td><span class="todo">[ harus diisi ]</span></td><td><span class="todo">[ harus diisi ]</span></td><td><span class="todo">[ harus diisi ]</span></td><td><span class="todo">[ harus diisi ]</span></td><td><span class="todo">[ harus diisi ]</span></td></tr></tbody></table></div>
+			<div class="grid grid-two" style="margin-top:16px">
+				<article class="card"><span class="card-label">Kesalahan</span><h3>Kesalahan yang ditemukan</h3><p><span class="todo">[ harus diisi ]</span></p></article>
+				<article class="card"><span class="card-label">Perbaikan</span><h3>Perbaikan yang dilakukan</h3><p><span class="todo">[ harus diisi ]</span></p></article>
+			</div>
+		</section>
+
+		<section class="section" id="v2-kontribusi" aria-labelledby="judul-v2-kontribusi">
+			<div class="section-heading">
+				<p class="eyebrow">UAS · 8 · Kontribusi</p>
+				<h2 id="judul-v2-kontribusi">Branch, commit, merge, dan refleksi anggota</h2>
+			</div>
+			<div class="table-wrap"><table><thead><tr><th>Anggota</th><th>Branch</th><th>Commit</th><th>Merge</th><th>Kontribusi</th><th>Refleksi</th></tr></thead><tbody><tr><td>Fabian Jethro Falah Kalangi (322610015)</td><td><span class="todo">[ harus diisi ]</span></td><td><span class="todo">[ harus diisi ]</span></td><td><span class="todo">[ harus diisi ]</span></td><td><span class="todo">[ harus diisi ]</span></td><td><span class="todo">[ harus diisi ]</span></td></tr><tr><td>Aning Dwi Setyowati (322610002)</td><td><span class="todo">[ harus diisi ]</span></td><td><span class="todo">[ harus diisi ]</span></td><td><span class="todo">[ harus diisi ]</span></td><td><span class="todo">[ harus diisi ]</span></td><td><span class="todo">[ harus diisi ]</span></td></tr></tbody></table></div>
+		</section>
+
+		<section class="section" id="v2-ai" aria-labelledby="judul-v2-ai">
+			<div class="section-heading">
+				<p class="eyebrow">UAS · 9 · Penggunaan AI</p>
+				<h2 id="judul-v2-ai">Transparansi penggunaan alat bantu</h2>
+			</div>
+			<div class="table-wrap"><table><thead><tr><th>Aspek</th><th>Keterangan</th></tr></thead><tbody><tr><td>Alat</td><td><span class="todo">[ harus diisi ]</span></td></tr><tr><td>Tujuan</td><td><span class="todo">[ harus diisi ]</span></td></tr><tr><td>Prompt</td><td><span class="todo">[ harus diisi ]</span></td></tr><tr><td>Hasil yang digunakan</td><td><span class="todo">[ harus diisi ]</span></td></tr><tr><td>Verifikasi</td><td><span class="todo">[ harus diisi ]</span></td></tr></tbody></table></div>
 		</section>
 	</main>
 
