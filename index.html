@@ -2230,6 +2230,842 @@ Nilai barang harus berupa angka yang tidak negatif.</pre>
 			</div>
 		</section>
 
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Sistem Pengiriman Paket V2.0</title>
+
+<style>
+:root {
+    --ink: #173333;
+    --muted: #607373;
+    --paper: #f5f7f3;
+    --line: #dce5df;
+    --soft: #edf3eb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    background: var(--ink);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+header p {
+    color: #d0ddda;
+}
+
+main {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 0 18px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    margin-top: 0;
+}
+
+.menu, .grid, .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    background: var(--ink);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: .85;
+}
+
+button.alt {
+    background: var(--soft);
+    color: var(--ink);
+}
+
+button.red {
+    background: #963e37;
+}
+
+.menu button {
+    text-align: left;
+}
+
+.menu span {
+    display: block;
+    font-size: 11px;
+    font-weight: normal;
+    color: #d0ddda;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bdcbc1;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.msg, .result {
+    padding: 12px;
+    background: var(--soft);
+    border-radius: 9px;
+    margin-top: 12px;
+}
+
+.error {
+    background: #ffeded;
+    color: #8b2626;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+    font-size: 13px;
+}
+
+th, td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid var(--line);
+}
+
+th {
+    background: var(--soft);
+}
+
+.stat {
+    padding: 14px;
+    border-radius: 9px;
+    background: var(--soft);
+}
+
+.stat b {
+    display: block;
+    font-size: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 24px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Sistem Perhitungan Biaya Pengiriman Paket</h1>
+    <p>Demo Aplikasi Version 2.0</p>
+    <p>Object-Oriented Programming (OOP)</p>
+</header>
+
+<main>
+
+<section class="panel">
+    <h2>Menu Utama V2.0</h2>
+    <p class="muted">
+        Pilih fitur untuk mencoba aplikasi pengiriman paket.
+    </p>
+
+    <div class="menu">
+        <button onclick="menu('input')">
+            1. Menambahkan Paket
+            <span>Input data paket baru</span>
+        </button>
+
+        <button onclick="menu('berat')">
+            2. Menghitung Berat
+            <span>Berat volumetrik dan tagihan</span>
+        </button>
+
+        <button onclick="menu('biaya')">
+            3. Menghitung Biaya
+            <span>Rincian biaya pengiriman</span>
+        </button>
+
+        <button onclick="menu('cari')">
+            4. Mencari Nomor Paket
+            <span>Cari berdasarkan nomor paket</span>
+        </button>
+
+        <button onclick="menu('status')">
+            5. Mengubah Status
+            <span>Perbarui status pengiriman</span>
+        </button>
+
+        <button onclick="menu('filter')">
+            6. Menampilkan Berdasarkan Status
+            <span>Filter data paket</span>
+        </button>
+
+        <button onclick="menu('rekap')">
+            7. Rekapitulasi
+            <span>Zona, berat, dan pendapatan</span>
+        </button>
+
+        <button onclick="menu('mahal')">
+            8. Biaya Tertinggi
+            <span>Paket dengan biaya terbesar</span>
+        </button>
+
+        <button onclick="menu('semua')">
+            9. Tampilkan Semua Paket
+            <span>Daftar seluruh paket</span>
+        </button>
+
+        <button class="alt" onclick="menu('keluar')">
+            0. Keluar
+            <span>Akhiri sesi demo</span>
+        </button>
+    </div>
+
+    <div id="msg" class="msg">
+        Pilih salah satu menu di atas.
+    </div>
+</section>
+
+<section id="inputPanel" class="panel hidden">
+    <h2>1. Menambahkan Paket Baru</h2>
+
+    <form id="form">
+        <div class="grid">
+
+            <div>
+                <label>Nomor Paket</label>
+                <input id="nomor" required>
+            </div>
+
+            <div>
+                <label>Nilai Barang (Rp)</label>
+                <input id="nilai" type="number" min="0" required>
+            </div>
+
+            <div>
+                <label>Berat Aktual (kg)</label>
+                <input id="berat" type="number" min="0.01" step="0.01" required>
+            </div>
+
+            <div>
+                <label>Panjang (cm)</label>
+                <input id="p" type="number" min="0.01" step="0.01" required>
+            </div>
+
+            <div>
+                <label>Lebar (cm)</label>
+                <input id="l" type="number" min="0.01" step="0.01" required>
+            </div>
+
+            <div>
+                <label>Tinggi (cm)</label>
+                <input id="t" type="number" min="0.01" step="0.01" required>
+            </div>
+
+            <div>
+                <label>Zona Tujuan</label>
+                <select id="zona">
+                    <option value="A">Zona A</option>
+                    <option value="B">Zona B</option>
+                    <option value="C">Zona C</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Jenis Pelayanan</label>
+                <select id="layanan">
+                    <option value="Reguler">Reguler</option>
+                    <option value="Prioritas">Prioritas</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Asuransi</label>
+                <select id="asuransi">
+                    <option value="N">Tidak</option>
+                    <option value="Y">Ya</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <button type="submit">Simpan Paket</button>
+            <button type="reset" class="alt">Bersihkan</button>
+        </div>
+    </form>
+</section>
+
+<section id="resultPanel" class="panel hidden">
+    <h2 id="resultTitle">Hasil Fitur</h2>
+    <div id="result" class="result"></div>
+</section>
+
+<section class="panel">
+    <h2>Daftar Paket Tersimpan</h2>
+
+    <div class="grid">
+        <div>
+            <label>Cari Nomor Paket</label>
+            <input id="search" placeholder="Masukkan nomor paket">
+        </div>
+
+        <div>
+            <label>Filter Status</label>
+            <select id="filter">
+                <option value="">Semua Status</option>
+                <option>Diproses</option>
+                <option>Dikirim</option>
+                <option>Terkirim</option>
+                <option>Dibatalkan</option>
+            </select>
+        </div>
+    </div>
+
+    <p id="count" class="muted">0 paket tersimpan</p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Nomor Paket</th>
+                    <th>Layanan</th>
+                    <th>Zona</th>
+                    <th>Status</th>
+                    <th>Berat Tagihan</th>
+                    <th>Total Biaya</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody id="rows">
+                <tr>
+                    <td colspan="8">Belum ada paket.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="row">
+        <button id="clear" class="red">
+            Hapus Seluruh Data Demo
+        </button>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Rumus Perhitungan</h2>
+
+    <ul>
+        <li>Berat volumetrik = P × L × T / 6000.</li>
+        <li>Berat tagihan = pembulatan ke atas dari berat terbesar.</li>
+        <li>Zona A = Rp8.000/kg.</li>
+        <li>Zona B = Rp12.000/kg.</li>
+        <li>Zona C = Rp18.000/kg.</li>
+        <li>Prioritas = tambahan 40% biaya dasar.</li>
+        <li>Asuransi = 1% nilai barang, minimum Rp5.000.</li>
+    </ul>
+
+    <p class="muted">
+        Demo ini merupakan simulasi browser berdasarkan rumus source
+        code C++ V2.0. Data tersimpan pada browser dan bukan pada server.
+    </p>
+</section>
+
+</main>
+
+<footer>
+    Sistem Perhitungan Biaya Pengiriman Paket · Versi 2.0
+</footer>
+
+<script>
+"use strict";
+
+const KEY = "pengiriman-paket-v20-demo";
+let daftar = [];
+
+const $ = id => document.getElementById(id);
+
+const rupiah = n =>
+    "Rp" + Math.round(n).toLocaleString("id-ID");
+
+function pesan(teks, error = false) {
+    $("msg").textContent = teks;
+    $("msg").classList.toggle("error", error);
+}
+
+function simpan() {
+    localStorage.setItem(KEY, JSON.stringify(daftar));
+}
+
+function muat() {
+    try {
+        daftar = JSON.parse(localStorage.getItem(KEY) || "[]");
+    } catch {
+        daftar = [];
+    }
+}
+
+function hitung(x) {
+    const vol = x.p * x.l * x.t / 6000;
+
+    const tag = Math.ceil(
+        Math.max(x.berat, vol)
+    );
+
+    const tarif = {
+        A: 8000,
+        B: 12000,
+        C: 18000
+    };
+
+    const dasar = tag * tarif[x.zona];
+
+    const tambahan =
+        x.layanan === "Prioritas" ? dasar * 0.40 : 0;
+
+    const asuransi =
+        x.asuransi === "Y"
+            ? Math.max(x.nilai * 0.01, 5000)
+            : 0;
+
+    return {
+        vol,
+        tag,
+        dasar,
+        tambahan,
+        asuransi,
+        total: dasar + tambahan + asuransi
+    };
+}
+
+function tampil(judul, html) {
+    $("resultTitle").textContent = judul;
+    $("result").innerHTML = html;
+    $("resultPanel").classList.remove("hidden");
+}
+
+function tabel() {
+    const q = $("search").value.toLowerCase();
+    const f = $("filter").value;
+
+    const data = daftar.filter(x =>
+        x.nomor.toLowerCase().includes(q) &&
+        (!f || x.status === f)
+    );
+
+    $("count").textContent =
+        daftar.length + " paket tersimpan";
+
+    $("rows").innerHTML = data.length
+        ? data.map(x => {
+            const i = daftar.indexOf(x);
+            const h = hitung(x);
+
+            return `
+            <tr>
+                <td>${i + 1}</td>
+                <td>${aman(x.nomor)}</td>
+                <td>${x.layanan}</td>
+                <td>${x.zona}</td>
+                <td>${x.status}</td>
+                <td>${h.tag} kg</td>
+                <td>${rupiah(h.total)}</td>
+                <td>
+                    <button class="alt" onclick="detail(${i})">
+                        Detail
+                    </button>
+                    <button class="alt" onclick="ubahStatus(${i})">
+                        Status
+                    </button>
+                    <button class="red" onclick="hapus(${i})">
+                        Hapus
+                    </button>
+                </td>
+            </tr>`;
+        }).join("")
+        : `<tr><td colspan="8">Tidak ada data yang cocok.</td></tr>`;
+}
+
+function aman(teks) {
+    return String(teks).replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[c]));
+}
+
+function detail(i) {
+    const x = daftar[i];
+    const h = hitung(x);
+
+    tampil(
+        "Rincian Paket " + aman(x.nomor),
+        `
+        <p>Jenis layanan: ${x.layanan}</p>
+        <p>Zona tujuan: ${x.zona}</p>
+        <p>Berat aktual: ${x.berat} kg</p>
+        <p>Berat volumetrik: ${h.vol.toFixed(2)} kg</p>
+        <p>Berat tagihan: ${h.tag} kg</p>
+        <p>Biaya dasar: ${rupiah(h.dasar)}</p>
+        <p>Biaya tambahan: ${rupiah(h.tambahan)}</p>
+        <p>Biaya asuransi: ${rupiah(h.asuransi)}</p>
+        <h3>Total biaya: ${rupiah(h.total)}</h3>
+        <p>Status: ${x.status}</p>
+        `
+    );
+}
+
+function ubahStatus(i) {
+    const x = daftar[i];
+
+    const pilihan = prompt(
+        "Status baru:\n" +
+        "1. Diproses\n" +
+        "2. Dikirim\n" +
+        "3. Terkirim\n" +
+        "4. Dibatalkan"
+    );
+
+    const status = [
+        "Diproses",
+        "Dikirim",
+        "Terkirim",
+        "Dibatalkan"
+    ][Number(pilihan) - 1];
+
+    if (!status) {
+        pesan("Pilihan status tidak valid.", true);
+        return;
+    }
+
+    x.status = status;
+    simpan();
+    tabel();
+
+    pesan("Status berhasil diubah menjadi " + status);
+}
+
+function hapus(i) {
+    if (!confirm("Hapus paket ini?")) return;
+
+    daftar.splice(i, 1);
+    simpan();
+    tabel();
+
+    pesan("Paket berhasil dihapus.");
+}
+
+function menu(m) {
+    $("inputPanel").classList.toggle("hidden", m !== "input");
+
+    if (m === "input") {
+        pesan("Silakan isi formulir paket.");
+        $("inputPanel").scrollIntoView({behavior:"smooth"});
+        return;
+    }
+
+    if (m === "keluar") {
+        pesan("Terima kasih telah menggunakan demo V2.0.");
+        return;
+    }
+
+    if (["berat", "biaya", "cari"].includes(m)) {
+        const nomor = prompt("Masukkan nomor paket:");
+
+        if (!nomor) return;
+
+        const x = daftar.find(p => p.nomor === nomor);
+
+        if (!x) {
+            pesan("Paket tidak ditemukan.", true);
+            return;
+        }
+
+        const h = hitung(x);
+
+        if (m === "berat") {
+            tampil(
+                "2. Hasil Perhitungan Berat",
+                `
+                <p>Berat aktual: ${x.berat} kg</p>
+                <p>Berat volumetrik: ${h.vol.toFixed(2)} kg</p>
+                <h3>Berat tagihan: ${h.tag} kg</h3>
+                <p>Dasar perhitungan:
+                ${h.vol > x.berat ? "Berat volumetrik" : "Berat aktual"}
+                </p>
+                `
+            );
+        } else {
+            detail(daftar.indexOf(x));
+        }
+
+        return;
+    }
+
+    if (m === "status") {
+        const nomor = prompt("Masukkan nomor paket:");
+        const i = daftar.findIndex(p => p.nomor === nomor);
+
+        if (i < 0) {
+            pesan("Paket tidak ditemukan.", true);
+            return;
+        }
+
+        ubahStatus(i);
+        return;
+    }
+
+    if (m === "filter") {
+        const pilihan = prompt(
+            "1. Diproses\n2. Dikirim\n3. Terkirim\n4. Dibatalkan"
+        );
+
+        const status = [
+            "Diproses",
+            "Dikirim",
+            "Terkirim",
+            "Dibatalkan"
+        ][Number(pilihan) - 1];
+
+        if (!status) {
+            pesan("Pilihan status tidak valid.", true);
+            return;
+        }
+
+        $("filter").value = status;
+        tabel();
+        pesan("Menampilkan status " + status);
+        return;
+    }
+
+    if (m === "rekap") {
+        rekap();
+        return;
+    }
+
+    if (m === "mahal") {
+        if (!daftar.length) {
+            tampil("Biaya Tertinggi", "Belum ada paket.");
+            return;
+        }
+
+        let tertinggi = daftar.reduce((a, b) =>
+            hitung(a).total >= hitung(b).total ? a : b
+        );
+
+        detail(daftar.indexOf(tertinggi));
+        $("resultTitle").textContent =
+            "8. Paket dengan Biaya Tertinggi";
+        return;
+    }
+
+    if (m === "semua") {
+        tabel();
+        tampil(
+            "9. Seluruh Paket",
+            daftar.length + " paket tersimpan. Lihat tabel daftar paket."
+        );
+    }
+}
+
+function rekap() {
+    if (!daftar.length) {
+        tampil("Rekapitulasi", "Belum ada paket.");
+        return;
+    }
+
+    const r = {
+        A: 0, B: 0, C: 0,
+        Reguler: 0, Prioritas: 0,
+        aktual: 0, tagihan: 0,
+        vol: 0, asuransi: 0, total: 0
+    };
+
+    daftar.forEach(x => {
+        const h = hitung(x);
+
+        r[x.zona]++;
+        r[x.layanan]++;
+        r.aktual += x.berat;
+        r.tagihan += h.tag;
+
+        if (h.vol > x.berat) r.vol++;
+
+        r.asuransi += h.asuransi;
+        r.total += h.total;
+    });
+
+    tampil(
+        "7. Rekapitulasi Pengiriman",
+        `
+        <div class="stats">
+            <div class="stat">
+                <b>${daftar.length}</b>Total paket
+            </div>
+            <div class="stat">
+                <b>${r.vol}</b>Paket volumetrik
+            </div>
+            <div class="stat">
+                <b>${r.tagihan.toFixed(2)} kg</b>Total berat tagihan
+            </div>
+            <div class="stat">
+                <b>${rupiah(r.total)}</b>Total pendapatan
+            </div>
+        </div>
+
+        <p>Zona A/B/C: ${r.A} / ${r.B} / ${r.C}</p>
+        <p>Reguler/Prioritas: ${r.Reguler} / ${r.Prioritas}</p>
+        <p>Total berat aktual: ${r.aktual.toFixed(2)} kg</p>
+        <p>Total asuransi: ${rupiah(r.asuransi)}</p>
+        `
+    );
+}
+
+$("form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const x = {
+        nomor: $("nomor").value.trim(),
+        nilai: Number($("nilai").value),
+        berat: Number($("berat").value),
+        p: Number($("p").value),
+        l: Number($("l").value),
+        t: Number($("t").value),
+        zona: $("zona").value,
+        layanan: $("layanan").value,
+        asuransi: $("asuransi").value,
+        status: "Diproses"
+    };
+
+    if (
+        !x.nomor ||
+        !Number.isFinite(x.nilai) ||
+        x.nilai < 0 ||
+        [x.berat, x.p, x.l, x.t].some(v =>
+            !Number.isFinite(v) || v <= 0
+        )
+    ) {
+        pesan("Input tidak valid. Periksa kembali data.", true);
+        return;
+    }
+
+    if (daftar.some(p =>
+        p.nomor.toLowerCase() === x.nomor.toLowerCase()
+    )) {
+        pesan("Nomor paket sudah terdaftar.", true);
+        return;
+    }
+
+    daftar.push(x);
+    simpan();
+    tabel();
+    detail(daftar.length - 1);
+
+    pesan("Paket " + x.nomor + " berhasil ditambahkan.");
+    $("form").reset();
+});
+
+$("search").addEventListener("input", tabel);
+$("filter").addEventListener("change", tabel);
+
+$("clear").addEventListener("click", function() {
+    if (!confirm("Hapus seluruh data demo?")) return;
+
+    daftar = [];
+    simpan();
+    tabel();
+
+    $("resultPanel").classList.add("hidden");
+    pesan("Seluruh data demo berhasil dihapus.");
+});
+
+muat();
+tabel();
+
+</script>
+</body>
+</html>
+
+					
 		<section class="section v2-start" id="versi-2" aria-labelledby="judul-v2">
 			<div class="hero">
 				<div class="hero-content">
