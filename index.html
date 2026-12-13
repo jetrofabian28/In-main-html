@@ -2242,42 +2242,26 @@ Nilai barang harus berupa angka yang tidak negatif.</pre>
 						<span class="pill">vector&lt;unique_ptr&lt;Paket&gt;&gt;</span>
 					</div>
 					<div class="hero-meta" style="margin-top:20px">
-						<a class="pill sublink" href="#v2-perbandingan">1 Perbandingan</a>
-						<a class="pill sublink" href="#v2-analisis">2 Analisis</a>
-						<a class="pill sublink" href="#v2-class">3 Class Diagram</a>
-						<a class="pill sublink" href="#v2-array">4 Array</a>
-						<a class="pill sublink" href="#v2-oop">5 OOP</a>
-						<a class="pill sublink" href="#v2-fitur">6 Fitur</a>
-						<a class="pill sublink" href="#v2-pengujian">7 Pengujian</a>
-						<a class="pill sublink" href="#v2-kontribusi">8 Kontribusi</a>
-						<a class="pill sublink" href="#v2-ai">9 Penggunaan AI</a>
+						<a class="pill sublink" href="#v2-perbandingan">1 Demo Aplikasi</a>
+						<a class="pill sublink" href="#v2-perbandingan">2 Perbandingan</a>
+						<a class="pill sublink" href="#v2-analisis">3 Analisis</a>
+						<a class="pill sublink" href="#v2-class">4 Class Diagram</a>
+						<a class="pill sublink" href="#v2-array">5 Array</a>
+						<a class="pill sublink" href="#v2-oop">6 OOP</a>
+						<a class="pill sublink" href="#v2-fitur">7 Fitur</a>
+						<a class="pill sublink" href="#v2-pengujian">8 Pengujian</a>
+						<a class="pill sublink" href="#v2-kontribusi">9 Kontribusi</a>
+						<a class="pill sublink" href="#v2-ai">10 Penggunaan AI</a>
 					</div>
 				</div>
 			</div>
 		</section>
 
- 
-<nav class="demo-nav">
-    <a href="#penggunaan-ai">Penggunaan AI</a>
-    <a href="#versi-20">Versi 2.0</a>
-</nav>
-
 <header class="hero">
     <div class="hero-title">
-        <h1>Sistem Perhitungan Biaya Pengiriman Paket</h1>
+		 <h1>DEMO APLIKASI VERSION 2.0</h1>
     </div>
 </header>
-
-<section class="demo-information">
-    <p class="demo-version">DEMO APLIKASI VERSION 2.0</p>
-    <h2>Object-Oriented Programming (OOP)</h2>
-    <p>
-        Sistem pengelolaan dan perhitungan biaya pengiriman paket
-        berbasis pemrograman berorientasi objek.
-    </p>
-</section>
-
-					
 					
 <!DOCTYPE html>
 <html lang="id">
@@ -3115,7 +3099,7 @@ tabel();
 				
 		<section class="section" id="v2-perbandingan" aria-labelledby="judul-v2-perbandingan">
 			<div class="section-heading">
-				<p class="eyebrow">UAS · 1 · Perbandingan UTS dan UAS</p>
+				<p class="eyebrow">UAS · 2 · Perbandingan UTS dan UAS</p>
 				<h2 id="judul-v2-perbandingan">Dari prosedural ke OOP</h2>
 				<p>Versi 1 adalah program Modul B pada UTS. Versi 2.0 adalah pengembangan untuk UAS. Rumus biaya tidak berubah; yang berubah adalah struktur program dan cara pengguna berinteraksi.</p>
 			</div>
@@ -3143,7 +3127,7 @@ tabel();
 
 		<section class="section" id="v2-analisis" aria-labelledby="judul-v2-analisis">
 			<div class="section-heading">
-				<p class="eyebrow">UAS · 2 · Analisis Kebutuhan</p>
+				<p class="eyebrow">UAS · 3 · Analisis Kebutuhan</p>
 				<h2 id="judul-v2-analisis">Fitur, data, menu, dan batasan</h2>
 			</div>
 			<div class="grid grid-two">
@@ -3160,7 +3144,7 @@ tabel();
 
 		<section class="section" id="v2-class" aria-labelledby="judul-v2-class">
 			<div class="section-heading">
-				<p class="eyebrow">UAS · 3 · Class Diagram</p>
+				<p class="eyebrow">UAS · 4 · Class Diagram</p>
 				<h2 id="judul-v2-class">Struktur class dan inheritance</h2>
 			</div>
 			<div class="table-wrap" style="padding:14px;overflow-x:auto"><svg viewBox="0 0 1110 683" role="img" aria-label="Class diagram sistem perhitungan biaya pengiriman paket versi 2.0" font-family="Consolas, 'Courier New', monospace" style="min-width:900px;width:100%;height:auto">
@@ -3259,7 +3243,7 @@ tabel();
 
 		<section class="section" id="v2-array" aria-labelledby="judul-v2-array">
 			<div class="section-heading">
-				<p class="eyebrow">UAS · 4 · Implementasi Array</p>
+				<p class="eyebrow">UAS · 5 · Implementasi Array</p>
 				<h2 id="judul-v2-array">Penyimpanan paket dalam vector</h2>
 				<p>Data paket disimpan dalam array dinamis <code>std::vector</code>. Vector menyimpan pointer pintar <code>unique_ptr&lt;Paket&gt;</code> agar objek turunan (<code>PaketReguler</code>, <code>PaketPrioritas</code>) dapat disimpan dalam satu daftar tanpa terpotong (object slicing), dan memorinya dilepas otomatis.</p>
 			</div>
@@ -3770,7 +3754,7 @@ int main() {
 
 		<section class="section" id="v2-fitur" aria-labelledby="judul-v2-fitur">
 			<div class="section-heading">
-				<p class="eyebrow">UAS · 6 · Fitur Aplikasi</p>
+				<p class="eyebrow">UAS · 7 · Fitur Aplikasi</p>
 				<h2 id="judul-v2-fitur">Penjelasan setiap menu</h2>
 				<p>Contoh keluaran di bawah berasal dari hasil menjalankan program V2.0 dengan data PKT001 (Prioritas, zona B, asuransi) dan PKT002 (Reguler, zona A, tanpa asuransi).</p>
 			</div>
@@ -3840,7 +3824,7 @@ Terima kasih.</pre></article></div>
 
 		<section class="section" id="v2-pengujian" aria-labelledby="judul-v2-pengujian">
 			<div class="section-heading">
-				<p class="eyebrow">UAS · 7 · Pengujian</p>
+				<p class="eyebrow">UAS · 8 · Pengujian</p>
 				<h2 id="judul-v2-pengujian">Bukti pengujian Versi 2.0</h2>
 			</div>
 			<figure class="flowchart-figure"><img class="flowchart-image" src="Image/Screenshot hasil Version 2.0.png" alt="Tangkapan layar hasil eksekusi Versi 2.0"><figcaption>Tangkapan layar hasil eksekusi program Versi 2.0.</figcaption></figure>
@@ -3848,7 +3832,7 @@ Terima kasih.</pre></article></div>
 
 		<section class="section" id="v2-kontribusi" aria-labelledby="judul-v2-kontribusi">
 			<div class="section-heading">
-				<p class="eyebrow">UAS · 8 · Kontribusi</p>
+				<p class="eyebrow">UAS · 9 · Kontribusi</p>
 				<h2 id="judul-v2-kontribusi">Branch, commit, merge, dan refleksi anggota</h2>
 			</div>
 			<div class="grid grid-two">
@@ -3856,14 +3840,44 @@ Terima kasih.</pre></article></div>
 					<p>Dalam pengerjaan Versi 2.0, Fabian menggunakan 1 branch dan menyelesaikan 9 commit. Kontribusi utamanya adalah membuat menu awal di program, yaitu tampilan menu utama yang menjadi pintu masuk ke seluruh fitur aplikasi.</p>
 				</article>
 				<article class="card"><span class="card-label">Anggota 2</span><h3>Aning Dwi Setyowati (322610002)</h3>
-					<p><span class="todo">[ harus diisi ]</span></p>
-				</article>
-			</div>
+					<p> Dalam pengembangan Sistem Perhitungan Biaya Pengiriman Paket
+        Versi 2.0, Aning bertanggung jawab pada Modul B, yaitu
+        pengelolaan data paket, rekapitulasi, dokumentasi, dan
+        pengujian sistem.
+    </p>
+
+    <h4>Kontribusi pengerjaan</h4>
+    <ul>
+        <li>Menyusun flowchart dan pseudocode Modul B sebagai rancangan alur pengelolaan data paket.</li>
+        <li>Mendokumentasikan fungsi PengirimanManager, seperti penambahan, pencarian, penampilan, dan perubahan status paket.</li>
+        <li>Menyusun pengujian perhitungan berat, biaya layanan, asuransi, dan rekapitulasi pengiriman.</li>
+        <li>Membuat demo pengujian input data paket pada GitHub Pages agar pengguna dapat mencoba memasukkan data dan melihat hasil perhitungan secara langsung.</li>
+        <li>Menguji validasi nomor paket, input angka, zona tujuan, jenis layanan, dan pilihan asuransi, termasuk penolakan nomor duplikat.</li>
+        <li>Menguji tampilan tabel paket, pencarian, filter, dan hasil rekapitulasi pada demo.</li>
+    </ul>
+
+    <h4>Refleksi dan pembelajaran</h4>
+    <p>
+        Melalui pengerjaan ini, saya memahami penerapan OOP,
+        class, object, inheritance, vector, validasi input,
+        dan pengelolaan data. Tantangan utamanya adalah
+        memastikan rancangan, implementasi program, demo,
+        dan dokumentasi memiliki alur yang konsisten.
+    </p>
+
+    <p>
+        <strong>Dokumentasi Modul B:</strong>
+        <a href="https://github.com/jetrofabian28/Sistem-Perhitungan-Biaya-Pengiriman-Paket/tree/main/UAS/Aning-Dwi-Setyowati"
+           target="_blank" rel="noopener">
+            Lihat folder UAS Aning Dwi Setyowati
+        </a>
+    </p>
+</article>
 		</section>
 
 		<section class="section" id="v2-ai" aria-labelledby="judul-v2-ai">
 			<div class="section-heading">
-				<p class="eyebrow">UAS · 9 · Penggunaan AI</p>
+				<p class="eyebrow">UAS · 10 · Penggunaan AI</p>
 				<h2 id="judul-v2-ai">Transparansi penggunaan alat bantu</h2>
 			</div>
 			<div class="table-wrap"><table><thead><tr><th>Aspek</th><th>Keterangan</th></tr></thead><tbody>
