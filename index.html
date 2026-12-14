@@ -328,6 +328,29 @@
 			*, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 		}
 
+		.download-btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			flex: 0 0 auto;
+			min-height: 40px;
+			padding: 0 14px;
+			border-radius: 8px;
+			background: var(--ink);
+			color: var(--accent);
+			font-size: 12px;
+			font-weight: 750;
+			text-decoration: none;
+			white-space: nowrap;
+			transition: transform 160ms ease, background 160ms ease;
+		}
+
+		.download-btn:hover { transform: translateY(-2px); background: #24494a; }
+
+		@media (max-width: 760px) {
+			.download-btn { width: 100%; justify-content: center; margin-bottom: 8px; }
+		}
+
 		.todo { padding: 1px 7px; border-radius: 5px; background: #fff3c4; color: #7a5b00; font-style: normal; font-weight: 650; white-space: nowrap; }
 		.v2-start { padding-top: 96px; }
 		.pill.sublink { text-decoration: none; transition: background 160ms ease; }
@@ -354,6 +377,9 @@
 				<a href="#penggunaan-ai">Penggunaan AI</a>
 				<a href="#versi-2">Versi 2.0</a>
 			</nav>
+			<a class="download-btn" href="Laporan_Akhir_UAS_SSI1144_Kelompok4_Revisi.docx" download aria-label="Unduh Laporan Akhir dalam format Word">
+				<span aria-hidden="true">⬇</span> Unduh Laporan (DOCX)
+			</a>
 		</div>
 	</header>
 
